@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HIROSE ONLINE</title>
+
+
+<style>
+
+
+*{
+    box-sizing:border-box;
+}
+
+
+body{
+
+    margin:0;
+
+    width:100vw;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#bde9ff;
+
+    font-family:"Courier New",monospace;
+
+}
+
+
+
+/* 游戏整体 */
+
+.game{
+
+    width:82vw;
+
+    max-width:900px;
+
+}
+
+
+
+/* 主窗口 */
+
+.panel{
+
+
+    background:#fff8df;
+
+    border:6px solid #333;
+
+    border-radius:24px;
+
+    box-shadow:8px 8px #777;
+
+    padding:25px;
+
+    text-align:center;
+
+
+}
+
+
+
+/* 游戏机 */
+
+.console{
+
+    font-size:55px;
+
+    margin-bottom:5px;
+
+}
+
+
+
+/* 标题 */
+
+.title{
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    letter-spacing:3px;
+
+    color:#ff91b5;
+
+    text-shadow:
+
+    3px 3px #333;
+
+}
+
+
+
+/* 模式 */
+
+.sub{
+
+
+    margin:15px auto;
+
+    width:70%;
+
+    padding:10px;
+
+    background:#333;
+
+    color:white;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+}
+
+
+
+/* 题目 */
+
+.question{
+
+
+    height:160px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+
+    font-family:
+
+    "Microsoft YaHei",
+
+    "微软雅黑",
+
+    sans-serif;
+
+
+    font-size:26px;
+
+    font-weight:500;
+
+    line-height:1.7;
+
+
+    transition:.2s;
+
+
+}
+
+
+
+/* 开始按钮 */
+
+
+button{
+
+
+    width:75%;
+
+
+    padding:18px;
+
+
+    font-size:25px;
+
+
+    font-family:"Courier New",monospace;
+
+
+    background:#ffe36b;
+
+
+    border:5px solid #333;
+
+
+    border-radius:15px;
+
+
+    box-shadow:5px 5px #888;
+
+
+}
+
+
+
+button:active{
+
+
+    transform:translate(4px,4px);
+
+    box-shadow:2px 2px #888;
+
+
+}
+
+
+
+/* 状态栏 */
+
+
+.status{
+
+
+    margin-top:20px;
+
+
+    background:#eaf8ff;
+
+
+    border:3px dashed #555;
+
+
+    border-radius:12px;
+
+
+    padding:12px;
+
+
+    font-size:18px;
+
+
+    line-height:1.6;
+
+
+}
+
+
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="game">
+
+
+<div class="panel">
+
+
+<div class="console">
+
+🎮
+
+</div>
+
+
+
+<div class="title">
+
+HIROSE ONLINE
+
+</div>
+
+
+
+<div class="sub">
+
+QUIZ RANDOM MODE
+
+</div>
+
+
+
+<div class="question" id="question">
+
+
+READY?
+
+<br>
+
+点击 START 抽取任务
+
+
+</div>
+
+
+
+<button onclick="drawQuestion()">
+
+▶ START
+
+</button>
+
+
+
+<div class="status">
+
+
+PLAYER : HIROSE RYO
+
+<br>
+
+LEVEL : 19　 HP : MAX
+
+<br>
+
+SKILL : HEART ATTACK ♥
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+const questions=[
+
+
+"“辽尔济斯”的称号是在哪个地方诞生的？",
+
+
+"“世上最珍贵的姐姐”作文时间为？",
+
+
+"小辽是在哪位前辈的演唱会上被SM星探挖掘的？",
+
+
+"小辽有提到过不喜欢的水果？",
+
+
+"小辽最喜欢的水果？（近期有提）",
+
+
+"Tonton耳朵上绣的是哪几个字词？",
+
+
+"说出广濑辽的三个塑（合理即可）",
+
+
+"小辽为什么选择21作为自己的代表数字？",
+
+
+"Tonton耳朵变成现在的绿色之前，还变过什么颜色？",
+
+
+"小辽最喜欢的动物？",
+
+
+"小辽的MBTI是？"
+
+
+];
+
+
+
+
+function drawQuestion(){
+
+
+    const box=document.getElementById("question");
+
+
+    box.style.opacity=0;
+
+
+
+    setTimeout(()=>{
+
+
+        let index=Math.floor(
+
+            Math.random()*questions.length
+
+        );
+
+
+        box.innerHTML=
+
+        "MISSION<br><br>"+
+
+        questions[index];
+
+
+
+        box.style.opacity=1;
+
+
+
+    },150);
+
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
